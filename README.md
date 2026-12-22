@@ -1,42 +1,56 @@
 # Car Rental System
 
-This is a web-based car rental system built using PHP, MySQL, HTML, CSS, and JavaScript. It allows users to rent cars online and manage bookings. The system has various features such as a user dashboard, admin dashboard, vehicle management, customer management, and booking management.
+A website for renting cars, built with PHP and MySQL. Customers search for a car and reserve it. Admins manage cars, offices and reservations, and view reports.
 
+A university database project by [Eyad Salama](https://github.com/iZarrios), [Zeyad Zakaria](https://github.com/ZeyadZakaria01), [Ahmed Salem](https://github.com/SalemCP) and [Hossam Shaybon](https://github.com/HossamShaybon). This is a fork of the [original repository](https://github.com/iZarrios/car-rental-system). My work was mainly in the back end: the reports, search, offices and reservations.
 
-## Getting Started
+## Features
 
-To get started with the system, follow these steps:
+**Customers**
 
-1. `Clone the repository` to your local machine using the git clone command.
-1. Install the dependencies by running `composer install`.
-1. **Configure the database** by editing the `core/config.php` file with your database credentials.
-1. Import the SQL file `car_rental_system.sql` into your MySQL database.
-1. Start the server by running `php -S localhost:8000` command (you can also use [XAMPP](https://www.apachefriends.org/)).
-1. The system should now be up and running on `http://localhost:8000`.
+- Sign up and log in
+- Browse cars and search by their details
+- Reserve a car from a chosen office, and pay in cash or from an account balance
+- View reservations
 
-The system should now be up and running on `http://localhost:8000`.
+**Admins**
 
-There is also a [Report](https://github.com/iZarrios/car-rental-system/blob/master/report.pdf) Included for further documentation about our project as well as other UML diagrams for our project.
+- Add, edit and delete cars; add and delete offices
+- Search across cars, customers and reservations
+- Record the payment for a reservation, and cancel reservations
+- Five reports: reservations in a period with car and customer details, cars reserved in a period, car status on a day, reservations of one customer, and daily payments
 
-## Usage
+The [project report](report.pdf) has the database diagrams and screenshots of most pages.
 
-To use the system, follow these steps:
+## Run it
 
-1. Register an account as a user or log in as an admin.
-2. Browse the available cars and select one to rent.
-3. Choose the rental dates and complete the booking process.
-4. View your bookings and manage them as needed.
+You need PHP 8 with the `mysqli` extension, and MySQL or MariaDB. [XAMPP](https://www.apachefriends.org/) includes both.
 
-## Contributing
+**1. Get the code.** With XAMPP, do this inside its `htdocs` folder.
 
-If you'd like to contribute to the project, please follow these steps:
+```bash
+git clone https://github.com/ZeyadZakaria01/car-rental-system.git
+```
 
-1. Fork the repository and clone it to your local machine.
-2. Create a new branch for your changes.
-3. Make your changes and commit them with clear commit messages.
-4. Push your changes to your forked repository.
-5. Create a pull request from your branch to the original repository's `master` branch.
+**2. Create the database and import the sample data.** With XAMPP, start MySQL first. On Windows, use Command Prompt rather than PowerShell, and type `C:\xampp\mysql\bin\mysql` in place of `mysql`.
 
-## License
+```bash
+mysql -u root -e "CREATE DATABASE car_rental_system"
+mysql -u root car_rental_system < car-rental-system/car_rental_system.sql
+```
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.
+**3. Check the login details** in `core/connection.php`. The default is user `root` with no password. If yours has one, also add `-p` to the commands above.
+
+**4. Open the site.** With XAMPP, start Apache and MySQL, then go to <http://localhost/car-rental-system/>.
+
+Without XAMPP, start PHP from the folder that **contains** `car-rental-system`, not from inside it, then go to <http://localhost:8000/car-rental-system/>:
+
+```bash
+php -d output_buffering=4096 -S localhost:8000
+```
+
+**5. Become an admin.** Sign up on the site, run this with your email, then log in again:
+
+```sql
+UPDATE user SET is_admin = 1 WHERE email = 'you@example.com';
+```
